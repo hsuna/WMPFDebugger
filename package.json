@@ -6,7 +6,8 @@
   "author": "evi0s",
   "scripts": {
     "typecheck": "tsc -p . && tsc -p frida",
-    "build": "tsx scripts/build.ts"
+    "build": "tsx scripts/build.ts",
+    "macos": "tsx scripts/macos/run.ts"
   },
   "dependencies": {
     "frida": "^17.18.0",

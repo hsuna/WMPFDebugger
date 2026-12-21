@@ -113,6 +113,22 @@
 grep CFBundleVersion -A 1 "/Applications/WeChat.app/Contents/MacOS/WeChatAppEx.app/Contents/Info.plist"
 ```
 
+### macOS 一键准备与启动
+
+macOS 上可以直接运行仓库内置脚本。它会基于 `/Applications/WeChat.app` 生成一份位于 `~/.wmpfdebugger/macos/WeChat.app` 的已修补副本（不会修改原版微信），备份容器中会干扰加载的插件缓存，然后启动微信副本与调试器：
+
+```bash
+yarn macos
+```
+
+脚本会自动重启已运行的微信。只想生成副本并处理缓存而不启动，可使用：
+
+```bash
+yarn macos --setup-only
+```
+
+可选参数：`--refresh` 强制重新复制并修补副本，`--wechat-app <path>` 指定源 `WeChat.app`，`--runtime-dir <path>` 指定副本保存目录，`--keep-wechat` 在已有微信进程时直接报错而不自动关闭。启动后打开任意小程序即可，DevTools 地址与下方“使用”章节相同。
+
 ## 准备
 
 * node.js (需要至少 LTS v22)

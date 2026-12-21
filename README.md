@@ -118,6 +118,22 @@ To check WMPF version on macOS:
 grep CFBundleVersion -A 1 "/Applications/WeChat.app/Contents/MacOS/WeChatAppEx.app/Contents/Info.plist"
 ```
 
+### One-command macOS setup and launch
+
+The repository includes a macOS launcher. It creates a patched copy of `/Applications/WeChat.app` under `~/.wmpfdebugger/macos/WeChat.app` (the original app is left untouched), backs up conflicting plugin caches in WeChat's container, then launches the copy and WMPFDebugger:
+
+```bash
+yarn macos
+```
+
+The script restarts any running WeChat instance automatically. To only prepare the copy and caches without launching anything, run:
+
+```bash
+yarn macos --setup-only
+```
+
+Options: `--refresh` forces a fresh copy and patch, `--wechat-app <path>` selects the source `WeChat.app`, `--runtime-dir <path>` selects the runtime directory, and `--keep-wechat` fails instead of restarting a running WeChat. After launching, open any miniapp; the DevTools URL is the same as in the Quick Start section.
+
 
 ## Prerequisites
 
