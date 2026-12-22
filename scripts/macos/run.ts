@@ -61,6 +61,7 @@ const printHelp = () => {
             "  --refresh             Re-copy and re-patch the runtime copy\n" +
             "  --setup-only          Prepare runtime copy and caches, then exit\n" +
             "  --mock-rewarded-video  Auto-complete rewarded video ads in miniapps\n" +
+            "  --log-cloud-functions  Log wx.cloud.callFunction calls in miniapps\n" +
             "  --keep-wechat         Fail if WeChat is running instead of restarting it\n" +
             "  -h, --help            Show this help message",
     );
@@ -592,6 +593,7 @@ const main = async () => {
             refresh: { type: "boolean", default: false },
             "setup-only": { type: "boolean", default: false },
             "mock-rewarded-video": { type: "boolean", default: false },
+            "log-cloud-functions": { type: "boolean", default: false },
             "keep-wechat": { type: "boolean", default: false },
             help: { type: "boolean", short: "h" },
         },
@@ -679,10 +681,10 @@ const main = async () => {
     }
 
     await launchWeChat(runtimeApp);
-    startDebugger(
-        runtimeApp,
-        values["mock-rewarded-video"] ? ["--mock-rewarded-video"] : [],
-    );
+    const extraArgs: string[] = [];
+    if (values["mock-rewarded-video"]) extraArgs.push("--mock-rewarded-video");
+    if (values["log-cloud-functions"]) extraArgs.push("--log-cloud-functions");
+    startDebugger(runtimeApp, extraArgs);
 };
 
 main().catch((error) => {

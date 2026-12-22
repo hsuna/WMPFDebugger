@@ -11,6 +11,7 @@ type CliOptions = {
     debugFrida: boolean;
     autoDetect: boolean;
     mockRewardedVideo: boolean;
+    logCloudFunctions: boolean;
     // values of the options declared by plugins, by option name
     pluginOptions: Record<string, string | boolean | undefined>;
 };
@@ -24,6 +25,7 @@ const CORE_OPTIONS = {
     "debug-frida": { type: "boolean" },
     "auto-detect": { type: "boolean" },
     "mock-rewarded-video": { type: "boolean" },
+    "log-cloud-functions": { type: "boolean" },
     plugin: { type: "string", multiple: true },
     "no-plugins": { type: "boolean" },
     help: { type: "boolean", short: "h" },
@@ -48,6 +50,7 @@ Options:
   --debug-frida        Output Frida client messages
   --auto-detect        Automatically detect hook offsets (Windows x64)
   --mock-rewarded-video  Auto-complete rewarded video ads (testing)
+  --log-cloud-functions  Log wx.cloud.callFunction calls and results
   --plugin <plugin>    Load a plugin, a file or a package (repeatable)
   --no-plugins         Do not load the installed plugins
   -h, --help           Show this help message`);
@@ -133,6 +136,7 @@ const parse_cli_options = (plugins: Plugin[]): CliOptions => {
         debugFrida: values["debug-frida"] ?? false,
         autoDetect: values["auto-detect"] ?? false,
         mockRewardedVideo: values["mock-rewarded-video"] ?? false,
+        logCloudFunctions: values["log-cloud-functions"] ?? false,
         pluginOptions: Object.fromEntries(
             Object.keys(pluginArgs).map((name) => [
                 name,

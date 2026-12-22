@@ -161,6 +161,10 @@ npx tsx src/index.ts
 
 加上 `--mock-rewarded-video` 后，调试器会在小程序的 AppService 上下文和小游戏页面的游戏上下文中替换 `wx.createRewardedVideoAd`：调用 `show()` 会立即触发 `onClose({ isEnded: true })`，便于测试自己的小程序/小游戏的激励视频奖励流程。该功能只模拟客户端回调，不会绕过服务端校验，请仅用于自己的小程序/小游戏调试。使用 `yarn macos` 时可以运行 `yarn macos --mock-rewarded-video` 一并启用。
 
+### 查看云函数调用
+
+小程序的云函数通过微信原生通道调用，不会出现在 DevTools 的 Network 面板中。加上 `--log-cloud-functions` 后，调试器会在 AppService 上下文包装 `wx.cloud.callFunction`，把函数名、入参、返回结果或错误以及耗时以 `[wmpf-cloud]` 前缀输出到调试器终端日志，同时也会出现在 DevTools 的 Console 面板。使用 `yarn macos` 时可以运行 `yarn macos --log-cloud-functions`，可与 `--mock-rewarded-video` 同时使用。
+
 ## 插件
 
 调试器可以通过插件扩展，例如让脚本或 AI Agent 操作小程序。安装到 `~/.wmpfdebugger/plugins` 的插件会被自动加载：

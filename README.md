@@ -167,6 +167,10 @@ If more than one miniapp is running, this link opens the one that was launched l
 
 With `--mock-rewarded-video`, the debugger replaces `wx.createRewardedVideoAd` in the miniapp AppService context and in the game contexts of a minigame page. Calling `show()` immediately emits `onClose({ isEnded: true })`, which is useful for testing your own miniapp or minigame reward flow. This only mocks the client callback and does not bypass server-side validation; use it only for your own miniapp or minigame. When using the macOS launcher, run `yarn macos --mock-rewarded-video`.
 
+### Observing cloud function calls
+
+Miniapp cloud function calls go through WeChat's native cloud channel and do not appear in the DevTools Network panel. With `--log-cloud-functions`, the debugger wraps `wx.cloud.callFunction` in the AppService context and prints the function name, arguments, result or error, and elapsed time with a `[wmpf-cloud]` prefix to the debugger log and the DevTools Console. When using the macOS launcher, run `yarn macos --log-cloud-functions` (it can be combined with `--mock-rewarded-video`).
+
 ## Plugins
 
 The debugger can be extended with plugins, e.g. to drive miniapps from scripts or AI agents. Plugins installed in `~/.wmpfdebugger/plugins` are loaded automatically:
