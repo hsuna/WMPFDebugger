@@ -10,6 +10,7 @@ type CliOptions = {
     debugMain: boolean;
     debugFrida: boolean;
     autoDetect: boolean;
+    mockRewardedVideo: boolean;
     // values of the options declared by plugins, by option name
     pluginOptions: Record<string, string | boolean | undefined>;
 };
@@ -22,6 +23,7 @@ const CORE_OPTIONS = {
     "debug-main": { type: "boolean" },
     "debug-frida": { type: "boolean" },
     "auto-detect": { type: "boolean" },
+    "mock-rewarded-video": { type: "boolean" },
     plugin: { type: "string", multiple: true },
     "no-plugins": { type: "boolean" },
     help: { type: "boolean", short: "h" },
@@ -45,6 +47,7 @@ Options:
   --debug-main         Output main process debug messages
   --debug-frida        Output Frida client messages
   --auto-detect        Automatically detect hook offsets (Windows x64)
+  --mock-rewarded-video  Auto-complete rewarded video ads (testing)
   --plugin <plugin>    Load a plugin, a file or a package (repeatable)
   --no-plugins         Do not load the installed plugins
   -h, --help           Show this help message`);
@@ -129,6 +132,7 @@ const parse_cli_options = (plugins: Plugin[]): CliOptions => {
         debugMain: values["debug-main"] ?? false,
         debugFrida: values["debug-frida"] ?? false,
         autoDetect: values["auto-detect"] ?? false,
+        mockRewardedVideo: values["mock-rewarded-video"] ?? false,
         pluginOptions: Object.fromEntries(
             Object.keys(pluginArgs).map((name) => [
                 name,

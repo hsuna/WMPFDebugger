@@ -157,6 +157,10 @@ npx tsx src/index.ts
 
 如果同时运行了多个小程序，上面的链接打开的是最后启动的那个。每个小程序也有自己的链接 `ws=127.0.0.1:62000/<appid>`，小程序连接时会打印在日志中
 
+### 调试激励视频广告
+
+加上 `--mock-rewarded-video` 后，调试器会在小程序的 AppService 上下文中替换 `wx.createRewardedVideoAd`：调用 `show()` 会立即触发 `onClose({ isEnded: true })`，便于测试自己小程序的激励视频奖励流程。该功能只模拟客户端回调，不会绕过服务端校验，请仅用于自己的小程序调试。使用 `yarn macos` 时可以运行 `yarn macos --mock-rewarded-video` 一并启用。
+
 ## 插件
 
 调试器可以通过插件扩展，例如让脚本或 AI Agent 操作小程序。安装到 `~/.wmpfdebugger/plugins` 的插件会被自动加载：

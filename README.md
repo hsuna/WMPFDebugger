@@ -163,6 +163,10 @@ npx tsx src/index.ts
 
 If more than one miniapp is running, this link opens the one that was launched last. Every miniapp also has a link of its own, `ws=127.0.0.1:62000/<appid>`, which is printed when the miniapp connects.
 
+### Testing rewarded video ads
+
+With `--mock-rewarded-video`, the debugger replaces `wx.createRewardedVideoAd` in the miniapp AppService context. Calling `show()` immediately emits `onClose({ isEnded: true })`, which is useful for testing your own miniapp reward flow. This only mocks the client callback and does not bypass server-side validation; use it only for your own miniapp. When using the macOS launcher, run `yarn macos --mock-rewarded-video`.
+
 ## Plugins
 
 The debugger can be extended with plugins, e.g. to drive miniapps from scripts or AI agents. Plugins installed in `~/.wmpfdebugger/plugins` are loaded automatically:

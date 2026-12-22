@@ -4,6 +4,7 @@ import { start_frida } from "./frida";
 import { create_logger } from "./logger";
 import { start_debug_server } from "./miniapp";
 import { load_plugins, start_plugins } from "./plugins";
+import { start_mock_rewarded_video } from "./rewarded-video";
 
 const main = async () => {
     const selection = parse_plugin_selection();
@@ -13,6 +14,9 @@ const main = async () => {
 
     const debugServer = start_debug_server(options, logger);
     const proxyWss = start_cdp_proxy(options, logger, debugServer);
+    const mockRewardedVideo = options.mockRewardedVideo
+        ? start_mock_rewarded_video(debugServer, logger)
+        : undefined;
     const wmpf = await start_frida(options, logger);
     const pluginHost = await start_plugins(
         plugins,
@@ -29,6 +33,7 @@ const main = async () => {
         }
         shuttingDown = true;
         logger.info("[server] shutting down...");
+        mockRewardedVideo?.close();
         await pluginHost.teardown();
         debugServer.close();
         proxyWss.close();
