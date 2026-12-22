@@ -159,7 +159,7 @@ npx tsx src/index.ts
 
 ### 调试激励视频广告
 
-加上 `--mock-rewarded-video` 后，调试器会在小程序的 AppService 上下文中替换 `wx.createRewardedVideoAd`：调用 `show()` 会立即触发 `onClose({ isEnded: true })`，便于测试自己小程序的激励视频奖励流程。该功能只模拟客户端回调，不会绕过服务端校验，请仅用于自己的小程序调试。使用 `yarn macos` 时可以运行 `yarn macos --mock-rewarded-video` 一并启用。
+加上 `--mock-rewarded-video` 后，调试器会在小程序的 AppService 上下文和小游戏页面的游戏上下文中替换 `wx.createRewardedVideoAd`：调用 `show()` 会立即触发 `onClose({ isEnded: true })`，便于测试自己的小程序/小游戏的激励视频奖励流程。该功能只模拟客户端回调，不会绕过服务端校验，请仅用于自己的小程序/小游戏调试。使用 `yarn macos` 时可以运行 `yarn macos --mock-rewarded-video` 一并启用。
 
 ## 插件
 

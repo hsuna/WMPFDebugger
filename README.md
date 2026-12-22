@@ -165,7 +165,7 @@ If more than one miniapp is running, this link opens the one that was launched l
 
 ### Testing rewarded video ads
 
-With `--mock-rewarded-video`, the debugger replaces `wx.createRewardedVideoAd` in the miniapp AppService context. Calling `show()` immediately emits `onClose({ isEnded: true })`, which is useful for testing your own miniapp reward flow. This only mocks the client callback and does not bypass server-side validation; use it only for your own miniapp. When using the macOS launcher, run `yarn macos --mock-rewarded-video`.
+With `--mock-rewarded-video`, the debugger replaces `wx.createRewardedVideoAd` in the miniapp AppService context and in the game contexts of a minigame page. Calling `show()` immediately emits `onClose({ isEnded: true })`, which is useful for testing your own miniapp or minigame reward flow. This only mocks the client callback and does not bypass server-side validation; use it only for your own miniapp or minigame. When using the macOS launcher, run `yarn macos --mock-rewarded-video`.
 
 ## Plugins
 
