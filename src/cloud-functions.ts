@@ -76,11 +76,53 @@ const CLOUD_SCRIPT = `(function () {
         var started = Date.now();
         var name = options && options.name;
         report("call", { name: name, data: options && options.data });
+        var reported = false;
+        function finish(kind, payload) {
+            if (reported) return;
+            reported = true;
+            report(kind, payload);
+        }
+        function hasCallback(method) {
+            return !!options && typeof options === "object" && typeof options[method] === "function";
+        }
+        var forwarded = options;
+        var usesCallbacks = hasCallback("success") || hasCallback("fail");
+        if (usesCallbacks) {
+            try {
+                forwarded = Object.assign({}, options);
+                if (hasCallback("success")) {
+                    forwarded.success = function (value) {
+                        finish("ok", {
+                            name: name,
+                            ms: Date.now() - started,
+                            result: value,
+                        });
+                        return options.success.apply(this, arguments);
+                    };
+                }
+                if (hasCallback("fail")) {
+                    forwarded.fail = function (error) {
+                        finish("fail", {
+                            name: name,
+                            ms: Date.now() - started,
+                            error: describe(error),
+                        });
+                        return options.fail.apply(this, arguments);
+                    };
+                }
+            } catch (e) {
+                forwarded = options;
+                usesCallbacks = false;
+            }
+        }
         var result;
         try {
-            result = original.apply(this, arguments);
+            result =
+                forwarded === options
+                    ? original.apply(this, arguments)
+                    : original.call(this, forwarded);
         } catch (error) {
-            report("fail", {
+            finish("fail", {
                 name: name,
                 ms: Date.now() - started,
                 error: describe(error),
@@ -89,14 +131,14 @@ const CLOUD_SCRIPT = `(function () {
         }
         if (result && typeof result.then === "function") {
             return result.then(function (value) {
-                report("ok", {
+                finish("ok", {
                     name: name,
                     ms: Date.now() - started,
                     result: value,
                 });
                 return value;
             }, function (error) {
-                report("fail", {
+                finish("fail", {
                     name: name,
                     ms: Date.now() - started,
                     error: describe(error),
@@ -104,11 +146,15 @@ const CLOUD_SCRIPT = `(function () {
                 throw error;
             });
         }
-        report("ok", {
-            name: name,
-            ms: Date.now() - started,
-            result: result,
-        });
+        // A callback-style call returns undefined synchronously; the result is
+        // delivered to options.success/fail instead of a Promise.
+        if (!usesCallbacks) {
+            finish("ok", {
+                name: name,
+                ms: Date.now() - started,
+                result: result,
+            });
+        }
         return result;
     };
     wrapped.__wmpfCloudLogged = true;

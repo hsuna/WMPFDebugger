@@ -2,12 +2,17 @@
   "name": "WMPFDebugger",
   "version": "0.2.2",
   "main": "src/index.ts",
+  "bin": {
+    "wechat-debug": "bin/wechat-debug",
+    "wechat-call": "bin/wechat-call"
+  },
   "license": "GPL-2.0-only",
   "author": "evi0s",
   "scripts": {
     "typecheck": "tsc -p . && tsc -p frida",
     "build": "tsx scripts/build.ts",
-    "macos": "tsx scripts/macos/run.ts"
+    "macos": "tsx scripts/macos/run.ts",
+    "cloud-call": "tsx scripts/cloud-call.ts"
   },
   "dependencies": {
     "frida": "^17.18.0",

@@ -1,6 +1,6 @@
 import WebSocket, { WebSocketServer } from "ws";
 
-import type { CdpConnection, CdpError, MiniApp } from "../plugin-api";
+import type { CdpConnection, CdpError, CdpEvent, MiniApp } from "../plugin-api";
 import { CliOptions } from "./cli";
 import { Logger } from "./logger";
 import { DebugServer, listen_failed } from "./miniapp";
@@ -11,6 +11,23 @@ import { DebugServer, listen_failed } from "./miniapp";
 //   ws://127.0.0.1:<port>/<appid>  the miniapp with this appid (or id)
 //
 // a client is an ordinary CdpConnection, like the ones plugins use
+
+// WeChat's miniapp runtime calls console.trace("getFixedWindowSize", ...)
+// repeatedly while laying out pages. Hide these noisy traces from DevTools.
+const MUTED_CONSOLE_TRACES = new Set(["getFixedWindowSize"]);
+
+const is_muted_console_event = (event: CdpEvent) => {
+    if (event.method !== "Runtime.consoleAPICalled") return false;
+    const params = event.params as
+        | { type?: string; args?: Array<{ value?: unknown }> }
+        | undefined;
+    if (params?.type !== "trace" || !Array.isArray(params.args)) return false;
+    const first = params.args[0];
+    return (
+        typeof first?.value === "string" &&
+        MUTED_CONSOLE_TRACES.has(first.value)
+    );
+};
 const start_cdp_proxy = (
     options: CliOptions,
     logger: Logger,
@@ -120,7 +137,9 @@ const start_cdp_proxy = (
         ws.off("message", hold);
         ws.on("message", forward);
         ws.on("close", () => connection.close());
-        connection.onEvent(reply);
+        connection.onEvent((event) => {
+            if (!is_muted_console_event(event)) reply(event);
+        });
         connection.onClose(() => ws.close());
         backlog.forEach(forward);
     });

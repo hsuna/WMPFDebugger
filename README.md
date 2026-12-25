@@ -171,6 +171,14 @@ With `--mock-rewarded-video`, the debugger replaces `wx.createRewardedVideoAd` i
 
 Miniapp cloud function calls go through WeChat's native cloud channel and do not appear in the DevTools Network panel. With `--log-cloud-functions`, the debugger wraps `wx.cloud.callFunction` in the AppService context and prints the function name, arguments, result or error, and elapsed time with a `[wmpf-cloud]` prefix to the debugger log and the DevTools Console. When using the macOS launcher, run `yarn macos --log-cloud-functions` (it can be combined with `--mock-rewarded-video`).
 
+While the debugger is running, you can also invoke the current miniapp's cloud functions directly from your terminal:
+
+```bash
+wechat-call tasks '{"action":"list","page":1,"size":10}'
+```
+
+This is `yarn cloud-call ...`: it evaluates `wx.cloud.callFunction` in the AppService context through the CDP proxy and prints the `result`. `data` is optional (default `{}`) and also accepts `@file.json` or `-` (stdin); use `--appid <appid>` to pick a miniapp and `--full` to print the whole `{ errMsg, result }` response.
+
 ## Plugins
 
 The debugger can be extended with plugins, e.g. to drive miniapps from scripts or AI agents. Plugins installed in `~/.wmpfdebugger/plugins` are loaded automatically:

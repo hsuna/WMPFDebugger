@@ -165,6 +165,14 @@ npx tsx src/index.ts
 
 小程序的云函数通过微信原生通道调用，不会出现在 DevTools 的 Network 面板中。加上 `--log-cloud-functions` 后，调试器会在 AppService 上下文包装 `wx.cloud.callFunction`，把函数名、入参、返回结果或错误以及耗时以 `[wmpf-cloud]` 前缀输出到调试器终端日志，同时也会出现在 DevTools 的 Console 面板。使用 `yarn macos` 时可以运行 `yarn macos --log-cloud-functions`，可与 `--mock-rewarded-video` 同时使用。
 
+调试器运行时，也可以在本地终端直接调用当前小程序的云函数：
+
+```bash
+wechat-call tasks '{"action":"list","page":1,"size":10}'
+```
+
+等价于运行 `yarn cloud-call ...`，通过 CDP 代理在 AppService 上下文执行 `wx.cloud.callFunction` 并输出 `result`。`data` 可省略（默认 `{}`），也支持 `@file.json` 或 `-`（标准输入）；可用 `--appid <appid>` 指定多个小程序中的目标，`--full` 输出完整的 `{ errMsg, result }`。
+
 ## 插件
 
 调试器可以通过插件扩展，例如让脚本或 AI Agent 操作小程序。安装到 `~/.wmpfdebugger/plugins` 的插件会被自动加载：
